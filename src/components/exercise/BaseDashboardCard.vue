@@ -1,6 +1,11 @@
 <template>
   <div class="base-dashboard-card">
-    <slot></slot>
+    <header>
+      <slot name="header"></slot>
+    </header>
+    <main>
+      <slot></slot>
+    </main>
   </div>
 </template>
 
