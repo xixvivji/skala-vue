@@ -55,10 +55,6 @@ const showDetail = (city) => {
 <template>
   <div v-cloak class="dashboard-wrapper">
     <BaseDashboardCard>
-      <template v-slot:header>
-        <h3>🔍 도시 검색</h3>
-      </template>
-
       <template #default>
         <SearchBar :current-query="searchQuery" @update-query="(val) => (searchQuery = val)" />
         <WeatherSummary :average-temperature="averageTemperature" :show-humidity="showHumidity" @update-humidity="(value) => (showHumidity = value)" />
