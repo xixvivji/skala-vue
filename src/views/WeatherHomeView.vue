@@ -1,71 +1,103 @@
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { computed, ref, watch, watchEffect } from 'vue'
+import { useRouter } from 'vue-router'
 
 import BaseDashboardCard from '../components/exercise/BaseDashboardCard.vue'
 import SearchBar from '../components/exercise/SearchBar.vue'
+import SelectedCitySummary from '../components/exercise/SelectedCitySummary.vue'
 import WeatherCard from '../components/exercise/WeatherCard.vue'
+import WeatherSummary from '../components/exercise/WeatherSummary.vue'
 
 const router = useRouter()
-const route = useRoute()
 
 const weatherList = ref([
-  { id: 'city_01', name: '서울', temp: 28, status: '맑음' },
-  { id: 'city_02', name: '수원', temp: 24, status: '비' },
-  { id: 'city_03', name: '부산', temp: 26, status: '구름' },
+  { id: 'city_01', name: '서울', temp: 28, feelsLike: 30, status: '맑음', humidity: 65 },
+  { id: 'city_02', name: '수원', temp: 24, feelsLike: 23, status: '비', humidity: 80 },
+  { id: 'city_03', name: '부산', temp: 26, feelsLike: 28, status: '구름', humidity: 75 },
+  { id: 'city_04', name: '울산', temp: 31, feelsLike: 33, status: '맑음', humidity: 60 },
 ])
 
 const searchQuery = ref('')
-const selectedCityInfo = ref('카드를 클릭하거나 검색해 보세요.')
-
-// 초기 마운트 시 주소창의 쿼리(?search=) 스트링 읽어서 상태 복원 (KeepAlive를 적용해야만 동작함)
-onMounted(() => {
-  if (route.query.search) {
-    searchQuery.value = route.query.search
-  }
-})
-
-// 타이핑될 때마다 주소창의 쿼리 스트링 값을 실시간 푸시 개편 (현재 큰 의미없음)
-watch(searchQuery, (newQuery) => {
-  router.push({
-    path: route.path,
-    query: { search: newQuery || undefined },
-  })
-})
+const selectedCityInfo = ref(null)
+const showHumidity = ref(true)
 
 const filteredWeatherList = computed(() => {
   const query = searchQuery.value.trim()
   if (!query) return weatherList.value
-  return weatherList.value.filter((item) => item.name.includes(query))
+  return weatherList.value.filter((city) => city.name.includes(query))
 })
 
-// 자식 카드 컴포넌트의 상세보기 신호를 받으면 해당 ID 주소로 라우터 점프 실행
-const handleDetailJump = (id) => {
-  router.push(`/weather/${id}`)
+const averageTemperature = computed(() => {
+  if (filteredWeatherList.value.length === 0) return 0
+  const total = filteredWeatherList.value.reduce((sum, city) => sum + city.temp, 0)
+  return Math.round(total / filteredWeatherList.value.length)
+})
+
+const selectedCityMessage = computed(() => (selectedCityInfo.value ? `${selectedCityInfo.value.name}이 선택되었습니다.` : '카드를 클릭하거나 검색해 보세요.'))
+
+watch(selectedCityInfo, (city) => {
+  if (city) console.log(`👁️‍🗨️ [watch 감지] ${city.name}이 선택되었습니다.`)
+})
+
+watch(showHumidity, (isVisible) => {
+  console.log(`💧 [watch 감지] 습도 정보 표시 여부: ${isVisible}`)
+})
+
+watchEffect(() => {
+  console.log(`🤖 [watchEffect 자동 호출] 현재 검색어: ${searchQuery.value}`)
+})
+
+const moveToDetail = (city) => {
+  router.push(`/weather/${city.id}`)
 }
 </script>
 
 <template>
-  <div class="dashboard-wrapper">
+  <div v-cloak class="weather-home">
     <BaseDashboardCard>
-      <SearchBar :current-query="searchQuery" @update-query="(val) => (searchQuery = val)" />
+      <SearchBar :current-query="searchQuery" @update-query="(value) => (searchQuery = value)" />
+      <WeatherSummary :average-temperature="averageTemperature" :show-humidity="showHumidity" @update-humidity="(value) => (showHumidity = value)" />
     </BaseDashboardCard>
 
     <BaseDashboardCard>
-      <h3>🏙️ 지역별 날씨 현황</h3>
-      <WeatherCard v-for="item in filteredWeatherList" :key="item.id" :city-item="item" @select-card="(msg) => (selectedCityInfo = msg)" @click-detail="handleDetailJump(item.id)" />
+      <template v-slot:header>
+        <h3 v-once>🏙️ 지역별 날씨 현황</h3>
+      </template>
+
+      <WeatherCard
+        v-for="city in filteredWeatherList"
+        :key="city.id"
+        v-memo="[city, showHumidity]"
+        :city-item="city"
+        :show-humidity="showHumidity"
+        @select-card="(selectedCity) => (selectedCityInfo = selectedCity)"
+        @click-detail="moveToDetail"
+      />
+
+      <p v-if="filteredWeatherList.length === 0" class="empty-message">😭 검색 결과와 일치하는 도시가 없습니다.</p>
     </BaseDashboardCard>
-    <div class="status-bar">{{ selectedCityInfo }}</div>
+
+    <SelectedCitySummary :selected-city="selectedCityInfo" />
+    <div class="status-bar" v-text="selectedCityMessage"></div>
   </div>
 </template>
 
 <style scoped>
-.status-bar {
-  background: #e8f5e9;
-  padding: 10px;
+[v-cloak] {
+  display: none;
+}
+
+.empty-message {
+  color: #e74c3c;
   text-align: center;
+}
+
+.status-bar {
+  padding: 10px;
   color: #2e7d32;
   font-weight: bold;
+  text-align: center;
+  background: #e8f5e9;
   border-radius: 6px;
 }
 </style>
