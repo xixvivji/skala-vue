@@ -1,5 +1,8 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+import { useConfigStore } from '@/stores/configStore'
+
+const props = defineProps({
   averageTemperature: {
     type: Number,
     required: true,
@@ -11,17 +14,21 @@ defineProps({
 })
 
 const emit = defineEmits(['update-humidity'])
+const configStore = useConfigStore()
+
+const displayAverageTemperature = computed(() => {
+  if (configStore.unit === 'fahrenheit') {
+    return Math.round((props.averageTemperature * 9) / 5 + 32)
+  }
+  return props.averageTemperature
+})
 </script>
 
 <template>
   <div class="weather-summary">
-    <p>검색 결과 평균 기온: {{ averageTemperature }}°C</p>
+    <p>검색 결과 평균 기온: {{ displayAverageTemperature }}{{ configStore.unitSymbol }}</p>
     <label>
-      <input
-        type="checkbox"
-        :checked="showHumidity"
-        @change="emit('update-humidity', $event.target.checked)"
-      />
+      <input type="checkbox" :checked="showHumidity" @change="emit('update-humidity', $event.target.checked)" />
       습도 표시
     </label>
   </div>

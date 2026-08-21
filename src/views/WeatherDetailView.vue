@@ -1,9 +1,11 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useConfigStore } from '@/stores/configStore'
 
 const route = useRoute()
 const router = useRouter()
+const configStore = useConfigStore()
 const cityData = ref(null)
 
 const mockDetails = {
@@ -16,6 +18,22 @@ const mockDetails = {
 onMounted(() => {
   cityData.value = mockDetails[route.params.cityId] ?? null
 })
+
+const displayTemp = computed(() => {
+  if (!cityData.value) return 0
+  if (configStore.unit === 'fahrenheit') {
+    return Math.round((cityData.value.temp * 9) / 5 + 32)
+  }
+  return cityData.value.temp
+})
+
+const displayFeelsLike = computed(() => {
+  if (!cityData.value) return 0
+  if (configStore.unit === 'fahrenheit') {
+    return Math.round((cityData.value.feelsLike * 9) / 5 + 32)
+  }
+  return cityData.value.feelsLike
+})
 </script>
 
 <template>
@@ -25,8 +43,8 @@ onMounted(() => {
 
     <div v-if="cityData" class="info-card">
       <h4>📍 지정 지역: {{ cityData.name }}</h4>
-      <p>현재 기온: {{ cityData.temp }}°C</p>
-      <p>체감 온도: {{ cityData.feelsLike }}°C</p>
+      <p>현재 기온: {{ displayTemp }}{{ configStore.unitSymbol }}</p>
+      <p v-show="configStore.showFeelsLike">체감 온도: {{ displayFeelsLike }}{{ configStore.unitSymbol }}</p>
       <p>날씨: {{ cityData.status }}</p>
       <p>습도: {{ cityData.humidity }}%</p>
       <p>풍속: {{ cityData.wind }}</p>

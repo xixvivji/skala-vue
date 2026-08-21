@@ -1,9 +1,30 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+import { useConfigStore } from '@/stores/configStore'
+
+const props = defineProps({
   selectedCity: {
     type: Object,
     default: null,
   },
+})
+
+const configStore = useConfigStore()
+
+const displayTemp = computed(() => {
+  if (!props.selectedCity) return 0
+  if (configStore.unit === 'fahrenheit') {
+    return Math.round((props.selectedCity.temp * 9) / 5 + 32)
+  }
+  return props.selectedCity.temp
+})
+
+const displayFeelsLike = computed(() => {
+  if (!props.selectedCity) return 0
+  if (configStore.unit === 'fahrenheit') {
+    return Math.round((props.selectedCity.feelsLike * 9) / 5 + 32)
+  }
+  return props.selectedCity.feelsLike
 })
 </script>
 
@@ -13,8 +34,8 @@ defineProps({
 
     <div v-if="selectedCity">
       <p>도시: {{ selectedCity.name }}</p>
-      <p>현재 기온: {{ selectedCity.temp }}°C</p>
-      <p>체감 온도: {{ selectedCity.feelsLike }}°C</p>
+      <p>현재 기온: {{ displayTemp }}{{ configStore.unitSymbol }}</p>
+      <p v-show="configStore.showFeelsLike">체감 온도: {{ displayFeelsLike }}{{ configStore.unitSymbol }}</p>
       <p>날씨: {{ selectedCity.status }}</p>
       <p>습도: {{ selectedCity.humidity }}%</p>
     </div>

@@ -1,6 +1,10 @@
+<script setup>
+import UnitToggler from './components/exercise/UnitToggler.vue'
+</script>
+
 <template>
   <div class="app-container">
-    <h1>⛅ 과제 4: 라우터 적용</h1>
+    <h1>⛅ 과제 5: 스토어 적용</h1>
     <hr />
 
     <div class="dashboard-wrapper">
@@ -10,6 +14,7 @@
         <RouterLink to="/about" class="nav-item">ℹ️ 서비스 소개</RouterLink>
         <span class="divider">|</span>
         <RouterLink to="/guide" class="nav-item">📖 날씨 안내</RouterLink>
+        <UnitToggler />
       </nav>
 
       <main>
