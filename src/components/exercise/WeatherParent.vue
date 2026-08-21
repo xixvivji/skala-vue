@@ -5,6 +5,7 @@ import BaseDashboardCard from './BaseDashboardCard.vue'
 import SearchBar from './SearchBar.vue'
 import WeatherCard from './WeatherCard.vue'
 import WeatherSummary from './WeatherSummary.vue'
+import SelectedCitySummary from './SelectedCitySummary.vue'
 
 const weatherList = ref([
   { id: 'city_01', name: '서울', temp: 28, feelsLike: 30, status: '맑음', humidity: 65 },
@@ -14,7 +15,7 @@ const weatherList = ref([
 ])
 
 const searchQuery = ref('')
-const selectedCityInfo = ref('카드를 클릭하거나 검색해 보세요.')
+const selectedCityInfo = ref(null)
 const showHumidity = ref(true)
 
 // 기존 핵심 비즈니스 로직(computed, watch)의 소유권은 안전하게 부모 콘텍스트가 격리 유지
@@ -30,8 +31,12 @@ const averageTemperature = computed(() => {
   return Math.round(total / filteredWeatherList.value.length)
 })
 
+const selectedCityMessage = computed(() => (selectedCityInfo.value ? `${selectedCityInfo.value.name}이 선택되었습니다.` : '카드를 클릭하거나 검색해 보세요.'))
+
 watch(selectedCityInfo, (newInfo) => {
-  console.log(`👁️‍🗨️ [watch 감지] 상태 바 문구가 업데이트되었습니다 -> "${newInfo}"`)
+  if (newInfo) {
+    console.log(`👁️‍🗨️ [watch 감지] 상태 바 문구가 업데이트되었습니다 -> "${newInfo.name}이 선택되었습니다."`)
+  }
 })
 
 watch(showHumidity, (isVisible) => {
@@ -43,9 +48,7 @@ watchEffect(() => {
 })
 
 const showDetail = (city) => {
-  window.alert(
-    `${city.name}의 날씨 정보\n현재 기온: ${city.temp}°C\n체감 온도: ${city.feelsLike}°C\n날씨: ${city.status}\n습도: ${city.humidity}%`,
-  )
+  window.alert(`${city.name}의 날씨 정보\n현재 기온: ${city.temp}°C\n체감 온도: ${city.feelsLike}°C\n날씨: ${city.status}\n습도: ${city.humidity}%`)
 }
 </script>
 
@@ -54,11 +57,7 @@ const showDetail = (city) => {
     <BaseDashboardCard>
       <template #default>
         <SearchBar :current-query="searchQuery" @update-query="(val) => (searchQuery = val)" />
-        <WeatherSummary
-          :average-temperature="averageTemperature"
-          :show-humidity="showHumidity"
-          @update-humidity="(value) => (showHumidity = value)"
-        />
+        <WeatherSummary :average-temperature="averageTemperature" :show-humidity="showHumidity" @update-humidity="(value) => (showHumidity = value)" />
       </template>
     </BaseDashboardCard>
 
@@ -72,17 +71,16 @@ const showDetail = (city) => {
           v-memo="[item, showHumidity]"
           :city-item="item"
           :show-humidity="showHumidity"
-          @select-card="(msg) => (selectedCityInfo = msg)"
+          @select-card="(city) => (selectedCityInfo = city)"
           @click-detail="showDetail"
         />
 
-        <p v-if="filteredWeatherList.length === 0" class="empty-message">
-          😭 검색 결과와 일치하는 도시가 없습니다.
-        </p>
+        <p v-if="filteredWeatherList.length === 0" class="empty-message">😭 검색 결과와 일치하는 도시가 없습니다.</p>
       </template>
     </BaseDashboardCard>
 
-    <div class="status-bar" v-text="selectedCityInfo"></div>
+    <SelectedCitySummary :selected-city="selectedCityInfo" />
+    <div class="status-bar" v-text="selectedCityMessage"></div>
   </div>
 </template>
 

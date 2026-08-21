@@ -19,12 +19,7 @@ const isHovered = ref(false)
 </script>
 
 <template>
-  <div
-    class="weather-card"
-    @click="emit('select-card', `${cityItem.name}이 선택되었습니다.`)"
-    @mouseenter="isHovered = true"
-    @mouseleave="isHovered = false"
-  >
+  <div class="weather-card" @click="emit('select-card', cityItem)" @mouseenter="isHovered = true" @mouseleave="isHovered = false">
     <h4>{{ cityItem.name }} ({{ cityItem.status }})</h4>
     <p>현재 기온: {{ cityItem.temp }}°C</p>
 
