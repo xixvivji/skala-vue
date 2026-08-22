@@ -51,7 +51,7 @@ const displayFeelsLike = computed(() => {
     </div>
 
     <p v-else>해당 도시의 날씨 정보가 없습니다.</p>
-    <button @click="router.push('/')">← 메인 대시보드로 돌아가기</button>
+    <button @click="router.push('/weather')">← 날씨 대시보드로 돌아가기</button>
   </section>
 </template>
 
@@ -59,6 +59,7 @@ const displayFeelsLike = computed(() => {
 .detail-container,
 .info-card {
   padding: 15px;
+  color: #20252b;
   background: #f8f9fa;
   border-radius: 6px;
 }

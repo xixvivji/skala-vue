@@ -91,6 +91,13 @@ const moveToDetail = (city) => {
   display: none;
 }
 
+.weather-home {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 64px 0;
+  color: #20252b;
+}
+
 .empty-message {
   color: #e74c3c;
   text-align: center;

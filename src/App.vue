@@ -1,5 +1,11 @@
 <script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import UnitToggler from '@/components/exercise/UnitToggler.vue'
+import CitySearch from '@/components/final/CitySearch.vue'
+
+const route = useRoute()
+const isPracticeRoute = computed(() => route.path.startsWith('/practice/'))
 </script>
 
 <template>
@@ -24,7 +30,10 @@ import UnitToggler from '@/components/exercise/UnitToggler.vue'
         <RouterLink to="/about">About</RouterLink>
       </nav>
 
-      <UnitToggler />
+      <div v-if="!isPracticeRoute" class="header-actions">
+        <CitySearch />
+        <UnitToggler />
+      </div>
     </header>
 
     <main class="site-main">
@@ -38,3 +47,12 @@ import UnitToggler from '@/components/exercise/UnitToggler.vue'
     </footer>
   </div>
 </template>
+
+<style scoped>
+.header-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+</style>

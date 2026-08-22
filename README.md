@@ -285,6 +285,8 @@
 #### Axios 활용 준비
 
 - `axios` 라이브러리를 설치하고 HTTP 통신 모듈로 사용
+- 교안의 권장 방식과 동일하게 `async/await`와 `try/catch`로 응답 및 오류 처리
+- 현재 날씨와 대기질처럼 독립적인 Axios 요청은 `Promise.all()`로 함께 처리
 - OpenWeatherMap에 가입하고 API Key 발급
 - 실제 Key는 `.env.local`과 Vercel Environment Variable에만 저장
 - `src/api/openWeatherApi.js`와 `src/api/wikipediaApi.js`로 API 요청 로직 분리
@@ -336,19 +338,17 @@
 
 ### 개인 확장 기능
 
-#### 3D 지구본 도시 탐색
+#### 헤더 도시 검색
 
-- `Globe.GL`로 회전 가능한 3D 지구본 구현
-- `world-atlas`와 `topojson-client`로 국가 경계 표시
-- 등록된 도시를 Point와 Ring으로 시각화
-- 도시 Point 클릭 시 `/city/:cityId` 상세 페이지로 이동
-- 마우스 Hover 중 자동 회전 일시 정지
+- 단위 전환 버튼 왼쪽에 CITYVERSE 전역 도시 검색 배치
+- 한글 도시명, 영문 도시명, 국가명으로 등록 도시 검색
+- 검색 결과 선택 또는 Enter 입력 시 `/city/:cityId` 상세 페이지로 이동
+- ESC와 초기화 버튼으로 검색어 제거
+- `:value + @input`, `computed`, `watchEffect`, `v-for`, `v-if`, `.prevent`, `.stop` 적용
 
 #### 나의 운명의 도시 추천
 
 - 이름과 생년월일 입력 및 유효성 검사
-- 같은 입력에는 항상 같은 결과가 나오는 결정형 추천 방식
-- 생월의 계절을 반영한 추천 이유 생성
 - 추천 도시의 현재 날씨·기온·습도·대기질 표시
 - 추천 결과에서 도시 상세 페이지로 이동
 
@@ -357,8 +357,9 @@
 - OpenWeather Current Weather API: 현재 기온, 체감 온도, 습도, 풍속, 날씨 상태
 - OpenWeather Air Pollution API: 대기질, 미세먼지, 초미세먼지
 - Wikipedia REST API: 도시 설명과 대표 이미지
-- 도시별 대표 이미지를 상세 페이지 Hero 배경으로 사용
 - 섭씨·화씨 단위 전환 지원
+- `CityInfoPanel.vue`로 도시 이야기·현재 날씨·대기질 Panel 공통화
+- 제목은 Named Slot, 실제 정보는 Default Slot으로 주입
 
 #### 즐겨찾기
 
@@ -366,6 +367,24 @@
 - 저장한 도시를 `Saved` 페이지에서 목록으로 확인
 - 저장된 도시의 상세 페이지로 이동
 - `localStorage`를 이용해 새로고침 후에도 상태 유지
+
+#### 과제 1~5 학습 화면
+
+- About 페이지에서 과제 1~5 카드를 각각 선택해 실습 화면 확인
+- 과제 1~3은 `WeatherMockup`, `WeatherComposition`, `WeatherParent` 연결
+- 과제 4는 Router Navigation과 동적 상세 이동 화면 제공
+- 과제 5는 과제용 Navigation 옆에 UnitToggler를 배치해 Store 적용 단계 구분
+- `/weather` 접근 시 과제 5 누적 화면으로 Redirect
+
+### 과제 필수 문법의 최종 서비스 적용
+
+| 과제 | 필수 내용 | CITYVERSE 적용 위치 |
+| --- | --- | --- |
+| 과제 1 | `v-for`, `:key`, `v-if`, `:value/@input`, 이벤트, `.stop` | 헤더 도시 검색과 검색 결과 목록 |
+| 과제 2 | `ref`, `computed`, `watch`, `watchEffect`, 조건 처리 | 도시 검색, 상세 Route 감시, API 상태 |
+| 과제 3 | Props, Emits, Default/Named Slot, 컴포넌트 분리, `style scoped` | `WorldGlobe`, `CitySearch`, `CityInfoPanel` |
+| 과제 4 | RouterLink, RouterView, Lazy Loading, 동적 경로, `router.push`, Catch-all, 추가 View | 전체 페이지 Routing과 과제 학습 화면 |
+| 과제 5 | Pinia State·Getter·Action, UnitToggler, 단위 변경, 추가 Store | 설정 Store와 즐겨찾기 Store |
 
 ## 사용 기술
 
@@ -390,7 +409,11 @@
 | `/destiny` | 운명의 도시 추천 |
 | `/city/:cityId` | 도시 날씨·대기질·소개 상세 |
 | `/favorites` | 즐겨찾는 도시 목록 |
-| `/about` | 서비스 소개 |
+| `/about` | 서비스 소개 및 과제 1~5 학습 기록 |
+| `/practice/:stage` | 과제 1~5 단계별 실행 화면 |
+| `/practice/guide` | 과제 Router의 추가 날씨 안내 View |
+| `/weather` | 과제 5 누적 화면으로 이동 |
+| `/weather/:cityId` | Mock Data 기반 과제용 날씨 상세 |
 | 그 외 경로 | Not Found 화면 |
 
 ## API 키 보안 구조
@@ -458,7 +481,7 @@ skala-vue/
 │   ├── assets/                 # 전역 CSS
 │   ├── components/
 │   │   ├── exercise/           # 과제 1~5 컴포넌트
-│   │   └── final/              # 최종 과제 컴포넌트
+│   │   └── final/              # WorldGlobe, CitySearch, CityInfoPanel
 │   ├── data/                   # 도시 Mock Data
 │   ├── router/                 # Vue Router 설정
 │   ├── stores/                 # Pinia Store

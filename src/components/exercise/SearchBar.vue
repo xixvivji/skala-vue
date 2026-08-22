@@ -30,5 +30,11 @@ defineProps({
 <style scoped>
 .search-inner input {
   box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  color: #20252b;
+  background: #fff;
 }
 </style>

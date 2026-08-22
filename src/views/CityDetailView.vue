@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import CityInfoPanel from '@/components/final/CityInfoPanel.vue'
 import { useConfigStore } from '@/stores/configStore'
 import { useFavoriteStore } from '@/stores/favoriteStore'
 import { findCityById } from '@/data/cities'
@@ -143,8 +144,10 @@ watch(() => route.params.cityId, loadCityPage, { immediate: true })
       </div>
     </header>
 
-    <section class="panel city-guide">
-      <p class="card-label">도시 이야기 · Wikipedia API</p>
+    <CityInfoPanel class="city-guide">
+      <template #header>
+        <p class="card-label">도시 이야기 · Wikipedia API</p>
+      </template>
 
       <el-skeleton v-if="isGuideLoading" class="guide-state" :rows="3" animated />
 
@@ -159,7 +162,7 @@ watch(() => route.params.cityId, loadCityPage, { immediate: true })
       </div>
 
       <p v-else class="guide-state">{{ guideErrorMessage }}</p>
-    </section>
+    </CityInfoPanel>
 
     <div v-if="isWeatherLoading" class="panel state-panel">
       <el-skeleton :rows="4" animated />
@@ -186,8 +189,11 @@ watch(() => route.params.cityId, loadCityPage, { immediate: true })
 
     <template v-else-if="currentWeather">
       <div class="weather-grid">
-        <article class="panel current-card">
-          <p class="card-label">현재 날씨</p>
+        <CityInfoPanel class="current-card">
+          <template #header>
+            <p class="card-label">현재 날씨</p>
+          </template>
+
           <strong class="temperature">{{ displayTemperature }}{{ configStore.unitSymbol }}</strong>
           <p class="weather-description">{{ currentWeather.weather[0].description }}</p>
           <dl>
@@ -204,10 +210,13 @@ watch(() => route.params.cityId, loadCityPage, { immediate: true })
               <dd>{{ currentWeather.wind.speed }}m/s</dd>
             </div>
           </dl>
-        </article>
+        </CityInfoPanel>
 
-        <article class="panel air-card">
-          <p class="card-label">대기질</p>
+        <CityInfoPanel class="air-card">
+          <template #header>
+            <p class="card-label">대기질</p>
+          </template>
+
           <el-tag class="air-quality" :type="airQualityTagType" size="large" effect="dark">
             {{ airQualityLabel }}
           </el-tag>
@@ -221,7 +230,7 @@ watch(() => route.params.cityId, loadCityPage, { immediate: true })
               <dd>{{ airPollution.components.pm2_5 }}㎍/㎥</dd>
             </div>
           </dl>
-        </article>
+        </CityInfoPanel>
       </div>
 
     </template>

@@ -11,6 +11,7 @@
 
 <style scoped>
 .base-dashboard-card {
+  color: #20252b;
   background: #f8f9fa;
   padding: 15px;
   border-radius: 8px;

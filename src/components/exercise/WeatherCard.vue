@@ -58,6 +58,7 @@ const displayFeelsLike = computed(() => {
 
 <style scoped>
 .weather-card {
+  color: #20252b;
   background: #fff;
   border: 1px solid #dee2e6;
   padding: 12px;

@@ -46,6 +46,7 @@ const displayFeelsLike = computed(() => {
 
 <style scoped>
 .selected-city-summary {
+  color: #20252b;
   padding: 12px;
   margin: 10px 0;
   background: #f4f8ff;
