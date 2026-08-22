@@ -3,34 +3,42 @@ import { createRouter, createWebHistory } from 'vue-router'
 const routes = [
   {
     path: '/',
-    name: 'WeatherHome',
-    component: () => import('../views/WeatherHomeView.vue'),
+    name: 'Home',
+    component: () => import('@/views/LandingView.vue'),
   },
   {
-    path: '/weather/:cityId',
-    name: 'WeatherDetail',
-    component: () => import('../views/WeatherDetailView.vue'),
+    path: '/destiny',
+    name: 'Destiny',
+    component: () => import('@/views/DestinyView.vue'),
+  },
+  {
+    path: '/city/:cityId',
+    name: 'CityDetail',
+    component: () => import('@/views/CityDetailView.vue'),
+  },
+  {
+    path: '/favorites',
+    name: 'Favorites',
+    component: () => import('@/views/FavoritesView.vue'),
   },
   {
     path: '/about',
-    name: 'WeatherAbout',
-    component: () => import('../views/WeatherAboutView.vue'),
-  },
-  {
-    path: '/guide',
-    name: 'WeatherGuide',
-    component: () => import('../views/WeatherGuideView.vue'),
+    name: 'About',
+    component: () => import('@/views/FinalAboutView.vue'),
   },
   {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
-    component: () => import('../views/NotFoundView.vue'),
+    component: () => import('@/views/NotFoundView.vue'),
   },
 ]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  scrollBehavior() {
+    return { top: 0 }
+  },
 })
 
 export default router

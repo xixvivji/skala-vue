@@ -4,23 +4,57 @@ const configStore = useConfigStore()
 </script>
 
 <template>
-  <div style="text-align: center; margin-left: auto; display: inline-flex; align-items: center; gap: 8px">
-    <span
-      >날씨 단위: <strong>{{ configStore.unitName }}({{ configStore.unitSymbol }})</strong></span
-    >
-    <button @click="configStore.toggleUnit" class="toggle-btn">단위변경</button>
-    <button @click="configStore.toggleFeelsLike" class="toggle-btn">체감 온도 {{ configStore.showFeelsLike ? '숨기기' : '보기' }}</button>
+  <div class="unit-control">
+    <span class="unit-label">{{ configStore.unitSymbol }}</span>
+    <button class="unit-button" :title="`${configStore.unitName} 단위 변경`" @click="configStore.toggleUnit">단위 전환</button>
   </div>
 </template>
 
 <style scoped>
-.toggle-btn {
-  padding: 6px 10px;
-  background-color: #4b6584;
-  color: white;
-  border: none;
-  border-radius: 4px;
+.unit-control {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.unit-label {
+  min-width: 32px;
+  padding-left: 8px;
+  color: #f4f5f6;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.unit-button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
   cursor: pointer;
-  font-weight: bold;
+  color: #8c929b;
+  background: transparent;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.unit-button:hover {
+  color: #f4f5f6;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 560px) {
+  .unit-button {
+    display: none;
+  }
+
+  .unit-label {
+    padding: 2px 8px;
+  }
 }
 </style>

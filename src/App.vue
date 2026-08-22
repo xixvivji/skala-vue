@@ -1,29 +1,40 @@
 <script setup>
-import UnitToggler from './components/exercise/UnitToggler.vue'
+import UnitToggler from '@/components/exercise/UnitToggler.vue'
 </script>
 
 <template>
-  <div class="app-container">
-    <h1>⛅ 과제 5: 스토어 적용</h1>
-    <hr />
+  <div class="site-shell">
+    <div class="announcement">
+      <span class="live-dot"></span>
+      나의 운명의 도시 찾기
+      <span class="announcement-divider"></span>
+      도시의 날씨와 문화를 한 장면에서
+    </div>
 
-    <div class="dashboard-wrapper">
-      <nav class="navigation-bar">
-        <RouterLink to="/" class="nav-item">🌦️ 날씨 대시보드</RouterLink>
-        <span class="divider">|</span>
-        <RouterLink to="/about" class="nav-item">ℹ️ 서비스 소개</RouterLink>
-        <span class="divider">|</span>
-        <RouterLink to="/guide" class="nav-item">📖 날씨 안내</RouterLink>
-        <UnitToggler />
+    <header class="site-header">
+      <RouterLink to="/" class="brand" aria-label="홈으로 이동">
+        <span class="brand-mark"><i></i></span>
+        <span>CITYVERSE</span>
+      </RouterLink>
+
+      <nav class="navigation" aria-label="주요 메뉴">
+        <RouterLink to="/">Home</RouterLink>
+        <RouterLink to="/destiny">Destiny</RouterLink>
+        <RouterLink to="/favorites">Saved</RouterLink>
+        <RouterLink to="/about">About</RouterLink>
       </nav>
 
-      <main>
-        <RouterView />
-      </main>
-    </div>
+      <UnitToggler />
+    </header>
+
+    <main class="site-main">
+      <RouterView />
+    </main>
+
+    <footer class="site-footer">
+      <span>CITYVERSE</span>
+      <p>Weather becomes a way to discover the world.</p>
+      <span>Vue · OpenWeather</span>
+    </footer>
   </div>
 </template>
-
-<style>
-@import '@/assets/exercise.css';
-</style>
