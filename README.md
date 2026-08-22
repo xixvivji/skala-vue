@@ -13,12 +13,12 @@
 
 | 단계 | 브랜치 | 핵심 학습 내용 |
 | --- | --- | --- |
-| 과제 1 | `feature/weather-mockup` | Vue 기본 문법과 Directive |
-| 과제 2 | `feature/weather-composition` | Composition API와 반응형 상태 |
-| 과제 3 | `feature/weather-components` | Component, Props, Emits, Slot |
-| 과제 4 | `feature/weather-router` | Vue Router와 페이지 분리 |
-| 과제 5 | `feature/weather-store` | Pinia 전역 상태 관리 |
-| 최종 과제 | `feature/weather-final` | 실제 API, UI Library, 3D 지구본, 배포 |
+| 과제 1 | [`feature/weather-mockup`](https://github.com/xixvivji/skala-vue/tree/feature/weather-mockup) | Vue 기본 문법과 Directive |
+| 과제 2 | [`feature/weather-composition`](https://github.com/xixvivji/skala-vue/tree/feature/weather-composition) | Composition API와 반응형 상태 |
+| 과제 3 | [`feature/weather-components`](https://github.com/xixvivji/skala-vue/tree/feature/weather-components) | Component, Props, Emits, Slot |
+| 과제 4 | [`feature/weather-router`](https://github.com/xixvivji/skala-vue/tree/feature/weather-router) | Vue Router와 페이지 분리 |
+| 과제 5 | [`feature/weather-store`](https://github.com/xixvivji/skala-vue/tree/feature/weather-store) | Pinia 전역 상태 관리 |
+| 최종 과제 | [`feature/weather-final`](https://github.com/xixvivji/skala-vue/tree/feature/weather-final) | 실제 API, UI Library, 3D 지구본, 배포 |
 
 ### 과제 1. 날씨 Mockup
 
@@ -67,7 +67,9 @@
 - `v-text`로 선택 도시 상태바 문구 출력
 - 상세 알림에 현재 기온, 체감 온도, 날씨, 습도를 모두 표시
 
-주요 파일: `src/components/exercise/WeatherMockup.vue`
+과제 브랜치: [`feature/weather-mockup`](https://github.com/xixvivji/skala-vue/tree/feature/weather-mockup)
+
+주요 파일: `WeatherMockup.vue`
 
 ### 과제 2. Composition API
 
@@ -110,7 +112,9 @@
 - `v-model` Checkbox로 `showHumidity`를 변경하고 `v-show`로 습도 정보 표시
 - 마우스 Hover 상태에 따라 카드 사용 방법 안내 문구 표시
 
-주요 파일: `src/components/exercise/WeatherComposition.vue`
+과제 브랜치: [`feature/weather-composition`](https://github.com/xixvivji/skala-vue/tree/feature/weather-composition)
+
+주요 파일: `WeatherComposition.vue`
 
 ### 과제 3. Component 분리
 
@@ -170,7 +174,9 @@
   - `selectedCity` 객체를 Props로 수신
   - 도시를 선택하지 않은 상태의 안내 문구를 `v-if / v-else`로 처리
 
-주요 파일: `src/components/exercise/WeatherParent.vue`
+과제 브랜치: [`feature/weather-components`](https://github.com/xixvivji/skala-vue/tree/feature/weather-components)
+
+주요 파일: `WeatherParent.vue`, `BaseDashboardCard.vue`, `SearchBar.vue`, `WeatherCard.vue`, `WeatherSummary.vue`, `SelectedCitySummary.vue`
 
 ### 과제 4. Vue Router
 
@@ -217,7 +223,9 @@
 - Navigation Bar에 `날씨 안내` RouterLink 추가
 - 안내 페이지에서 메인 대시보드로 돌아가는 Programmatic Navigation 구현
 
-주요 파일: `src/router/index.js`, `src/views/WeatherHomeView.vue`, `src/views/WeatherDetailView.vue`
+과제 브랜치: [`feature/weather-router`](https://github.com/xixvivji/skala-vue/tree/feature/weather-router)
+
+주요 파일: `router/index.js`, `WeatherHomeView.vue`, `WeatherDetailView.vue`, `WeatherAboutView.vue`, `WeatherGuideView.vue`, `NotFoundView.vue`
 
 ### 과제 5. Pinia Store
 
@@ -264,7 +272,9 @@
   - Action `toggleFavorite`: 즐겨찾기 추가·해제
   - `WeatherCard.vue`의 즐겨찾기 버튼과 연결
 
-주요 파일: `src/stores/configStore.js`, `src/stores/favoriteStore.js`
+과제 브랜치: [`feature/weather-store`](https://github.com/xixvivji/skala-vue/tree/feature/weather-store)
+
+주요 파일: `UnitToggler.vue`, `configStore.js`, `favoriteStore.js`
 
 ## 최종 과제 — CITYVERSE
 
