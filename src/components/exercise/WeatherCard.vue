@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useConfigStore } from '@/stores/configStore'
+import { useFavoriteStore } from '@/stores/favoriteStore'
 
 // 1. 상위로부터 단방향 주입받을 객체 데이터 규격 검수 (매크로)
 const props = defineProps({
@@ -18,6 +19,7 @@ const props = defineProps({
 const emit = defineEmits(['select-card', 'click-detail'])
 const isHovered = ref(false)
 const configStore = useConfigStore()
+const favoriteStore = useFavoriteStore()
 
 const displayTemp = computed(() => {
   if (configStore.unit === 'fahrenheit') {
@@ -47,6 +49,9 @@ const displayFeelsLike = computed(() => {
     <p v-show="showHumidity">습도: {{ cityItem.humidity }}%</p>
     <small v-show="isHovered">카드를 클릭하면 도시가 선택됩니다.</small>
 
+    <button class="btn-favorite" :aria-label="`${cityItem.name} 즐겨찾기 변경`" @click.stop="favoriteStore.toggleFavorite(cityItem.id)">
+      {{ favoriteStore.isFavorite(cityItem.id) ? '★ 즐겨찾기' : '☆ 즐겨찾기' }}
+    </button>
     <button class="btn-detail" @click.stop="emit('click-detail', cityItem)">상세보기</button>
   </div>
 </template>
@@ -82,6 +87,14 @@ const displayFeelsLike = computed(() => {
   right: 12px;
   top: 15px;
   padding: 6px 10px;
+  cursor: pointer;
+}
+
+.btn-favorite {
+  position: absolute;
+  top: 15px;
+  right: 90px;
+  padding: 6px 8px;
   cursor: pointer;
 }
 

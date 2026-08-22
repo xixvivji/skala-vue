@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
+import { useFavoriteStore } from '@/stores/favoriteStore'
 
 import BaseDashboardCard from '../components/exercise/BaseDashboardCard.vue'
 import SearchBar from '../components/exercise/SearchBar.vue'
@@ -9,6 +10,7 @@ import WeatherCard from '../components/exercise/WeatherCard.vue'
 import WeatherSummary from '../components/exercise/WeatherSummary.vue'
 
 const router = useRouter()
+const favoriteStore = useFavoriteStore()
 
 const weatherList = ref([
   { id: 'city_01', name: '서울', temp: 28, feelsLike: 30, status: '맑음', humidity: 65 },
@@ -64,6 +66,8 @@ const moveToDetail = (city) => {
         <h3 v-once>🏙️ 지역별 날씨 현황</h3>
       </template>
 
+      <p class="favorite-count">⭐ 즐겨찾기 도시: {{ favoriteStore.favoriteCount }}곳</p>
+
       <WeatherCard
         v-for="city in filteredWeatherList"
         :key="city.id"
@@ -99,5 +103,9 @@ const moveToDetail = (city) => {
   text-align: center;
   background: #e8f5e9;
   border-radius: 6px;
+}
+
+.favorite-count {
+  color: #6c5ce7;
 }
 </style>
