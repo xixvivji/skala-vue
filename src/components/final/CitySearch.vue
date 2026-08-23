@@ -8,6 +8,7 @@ const router = useRouter()
 const initialSearchQuery = typeof route.query.search === 'string' ? route.query.search : ''
 const searchQuery = ref(initialSearchQuery)
 const isOpen = ref(Boolean(initialSearchQuery))
+const isSelectingCity = ref(false)
 
 const filteredCities = computed(() => {
   const query = searchQuery.value.trim().toLocaleLowerCase()
@@ -35,6 +36,8 @@ watch(
 )
 
 watch(searchQuery, (query) => {
+  if (isSelectingCity.value) return
+
   const currentQuery = typeof route.query.search === 'string' ? route.query.search : ''
   if (query === currentQuery) return
 
@@ -50,10 +53,21 @@ const updateSearchQuery = (event) => {
   isOpen.value = true
 }
 
-const selectCity = (city) => {
-  searchQuery.value = ''
+const selectCity = async (city) => {
+  if (isSelectingCity.value) return
+
+  isSelectingCity.value = true
   isOpen.value = false
-  router.push(`/city/${city.id}`)
+
+  try {
+    await router.push({
+      name: 'CityDetail',
+      params: { cityId: city.id },
+    })
+    searchQuery.value = ''
+  } finally {
+    isSelectingCity.value = false
+  }
 }
 
 const selectFirstCity = () => {

@@ -629,6 +629,60 @@ Vue Router의 History Mode 경로를 Vercel이 실제 정적 파일 경로로 �
 }
 ```
 
+### 7. 도시 검색 결과를 선택해도 상세 페이지로 이동하지 않는 문제
+
+**증상**
+
+헤더에서 도시를 검색하면 결과 목록은 표시되지만, 결과를 클릭하거나 Enter를 입력해도 `/city/:cityId` 상세 페이지로 이동하지 않았습니다.
+
+**원인**
+
+도시 선택 시 `searchQuery`를 먼저 초기화하면서 Query String 동기화용 `watch`의 `router.replace()`와 상세 페이지 이동용 `router.push()`가 같은 시점에 실행되었습니다. 두 Navigation이 경합하면서 상세 페이지 이동이 취소되었습니다.
+
+**해결**
+
+도시 선택 중임을 나타내는 반응형 상태를 추가해 Query String 동기화 Watcher를 잠시 중단했습니다. `router.push()`가 완료된 후 검색어를 초기화하도록 순서를 조정해 클릭과 Enter 입력 모두 정상적으로 상세 페이지로 이동하도록 수정했습니다.
+
+```js
+const isSelectingCity = ref(false)
+
+watch(searchQuery, (query) => {
+  if (isSelectingCity.value) return
+
+  // 검색어와 Route Query String 동기화
+})
+
+const selectCity = async (city) => {
+  if (isSelectingCity.value) return
+
+  isSelectingCity.value = true
+
+  try {
+    await router.push({
+      name: 'CityDetail',
+      params: { cityId: city.id },
+    })
+    searchQuery.value = ''
+  } finally {
+    isSelectingCity.value = false
+  }
+}
+```
+
+### 8. 모바일에서 온도 단위 전환 버튼이 사라지는 문제
+
+**증상**
+
+화면 너비가 `560px` 이하일 때 현재 단위 기호만 표시되고 실제 단위 전환 버튼이 사라져 섭씨와 화씨를 변경할 수 없었습니다.
+
+**원인**
+
+모바일 Media Query에서 `.unit-button`에 `display: none`을 적용해 Pinia의 `toggleUnit` Action을 실행하는 유일한 버튼까지 숨겼습니다.
+
+**해결**
+
+모바일에서도 실제 `<button>`과 `@click="configStore.toggleUnit"`을 유지했습니다. 좁은 화면에서는 긴 `단위 전환` 문구 대신 현재 단위 기호를 버튼 안에 표시하고, 동적인 `aria-label`을 추가해 작은 화면과 보조 기술 환경에서도 단위를 변경할 수 있도록 수정했습니다.
+
 ## 작성자
 
 - GitHub: [xixvivji](https://github.com/xixvivji)

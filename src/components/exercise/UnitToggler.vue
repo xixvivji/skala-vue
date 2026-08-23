@@ -6,7 +6,16 @@ const configStore = useConfigStore()
 <template>
   <div class="unit-control">
     <span class="unit-label">{{ configStore.unitSymbol }}</span>
-    <button class="unit-button" :title="`${configStore.unitName} 단위 변경`" @click="configStore.toggleUnit">단위 전환</button>
+    <button
+      type="button"
+      class="unit-button"
+      :title="`${configStore.unitName} 단위 변경`"
+      :aria-label="`${configStore.unitName} 단위 변경`"
+      @click="configStore.toggleUnit"
+    >
+      <span class="unit-button-desktop">단위 전환</span>
+      <span class="unit-button-mobile" aria-hidden="true">{{ configStore.unitSymbol }}</span>
+    </button>
   </div>
 </template>
 
@@ -48,13 +57,31 @@ const configStore = useConfigStore()
   background: rgba(255, 255, 255, 0.1);
 }
 
+.unit-button-mobile {
+  display: none;
+}
+
 @media (max-width: 560px) {
-  .unit-button {
+  .unit-label {
     display: none;
   }
 
-  .unit-label {
-    padding: 2px 8px;
+  .unit-button {
+    min-width: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    color: #f4f5f6;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .unit-button-desktop {
+    display: none;
+  }
+
+  .unit-button-mobile {
+    display: inline;
   }
 }
 </style>
