@@ -1,11 +1,13 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, ref, watch, watchEffect } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { cities } from '@/data/cities'
 
+const route = useRoute()
 const router = useRouter()
-const searchQuery = ref('')
-const isOpen = ref(false)
+const initialSearchQuery = typeof route.query.search === 'string' ? route.query.search : ''
+const searchQuery = ref(initialSearchQuery)
+const isOpen = ref(Boolean(initialSearchQuery))
 
 const filteredCities = computed(() => {
   const query = searchQuery.value.trim().toLocaleLowerCase()
@@ -22,6 +24,25 @@ watchEffect(() => {
   if (searchQuery.value.trim()) {
     console.log(`🔎 [watchEffect] 도시 검색 결과: ${filteredCities.value.length}개`)
   }
+})
+
+watch(
+  () => route.query.search,
+  (query) => {
+    const nextQuery = typeof query === 'string' ? query : ''
+    if (searchQuery.value !== nextQuery) searchQuery.value = nextQuery
+  },
+)
+
+watch(searchQuery, (query) => {
+  const currentQuery = typeof route.query.search === 'string' ? route.query.search : ''
+  if (query === currentQuery) return
+
+  const nextQuery = { ...route.query }
+  if (query) nextQuery.search = query
+  else delete nextQuery.search
+
+  router.replace({ query: nextQuery })
 })
 
 const updateSearchQuery = (event) => {

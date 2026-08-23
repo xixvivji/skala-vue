@@ -9,7 +9,7 @@ const isPracticeRoute = computed(() => route.path.startsWith('/practice/'))
 </script>
 
 <template>
-  <div class="site-shell">
+  <div v-cloak class="site-shell">
     <div class="announcement">
       <span class="live-dot"></span>
       나의 운명의 도시 찾기
@@ -20,7 +20,7 @@ const isPracticeRoute = computed(() => route.path.startsWith('/practice/'))
     <header class="site-header">
       <RouterLink to="/" class="brand" aria-label="홈으로 이동">
         <span class="brand-mark"><i></i></span>
-        <span>CITYVERSE</span>
+        <span v-once>CITYVERSE</span>
       </RouterLink>
 
       <nav class="navigation" aria-label="주요 메뉴">
@@ -37,7 +37,11 @@ const isPracticeRoute = computed(() => route.path.startsWith('/practice/'))
     </header>
 
     <main class="site-main">
-      <RouterView />
+      <RouterView v-slot="{ Component }">
+        <KeepAlive include="LandingView">
+          <component :is="Component" />
+        </KeepAlive>
+      </RouterView>
     </main>
 
     <footer class="site-footer">

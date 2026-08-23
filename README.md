@@ -386,6 +386,31 @@
 | 과제 4 | RouterLink, RouterView, Lazy Loading, 동적 경로, `router.push`, Catch-all, 추가 View | 전체 페이지 Routing과 과제 학습 화면 |
 | 과제 5 | Pinia State·Getter·Action, UnitToggler, 단위 변경, 추가 Store | 설정 Store와 즐겨찾기 Store |
 
+### 최종 서비스에 추가 적용한 Vue 문법
+
+과제 1~5의 기본 요구사항 외에 CITYVERSE 서비스 기능에 맞춰 추가로 적용한 Vue 문법입니다.
+
+| 문법 | 파일·컴포넌트 | 적용 클래스·영역 | 적용 방식과 동작 |
+| --- | --- | --- | --- |
+| `v-text` | `CityDetailView.vue` | `.guide-content` | Wikipedia에서 받은 도시 설명을 일반 텍스트로 출력 |
+| `v-cloak` | `App.vue`, `assets/main.css` | `.site-shell`, `[v-cloak]` | Vue가 마운트되기 전 최상위 화면을 숨기고 마운트 후 표시 |
+| `v-once` | `App.vue` | `.brand` 내부 `CITYVERSE` 문구 | 변경되지 않는 브랜드 문구를 최초 한 번만 렌더링 |
+| `v-memo` | `LandingView.vue` | `.globe`의 `WorldGlobe` | `cities.length`가 같으면 부모에 의한 불필요한 지구본 업데이트 생략 |
+| `v-show` | `CityDetailView.vue` | `.current-card`의 체감 온도 영역 | Pinia의 `showFeelsLike` 상태에 따라 DOM을 유지하면서 표시·숨김 |
+| `v-model.trim` | `DestinyView.vue` | `.destiny-form` 이름 입력 | 이름을 양방향 바인딩하고 앞뒤 공백을 자동 제거 |
+| `@submit.prevent` | `CitySearch.vue`, `DestinyView.vue` | `.city-search`, `.destiny-form` | Form 제출 시 새로고침을 막고 검색 또는 추천 함수 실행 |
+| `@keyup.enter` | `DestinyView.vue` | `.destiny-form` 이름 입력 | Enter 입력으로 운명의 도시 추천 실행 |
+| `@keyup.esc` | `CitySearch.vue` | `.city-search` 검색 입력 | ESC 입력으로 검색어와 검색 결과 초기화 |
+| `@mouseenter`, `@mouseleave` | `WorldGlobe.vue` | `.world-globe` | 지구본 Hover 중 자동 회전을 멈추고 벗어나면 다시 시작 |
+| `watch(..., { immediate: true })` | `CityDetailView.vue` | `.city-hero`, `.current-card`, `.air-card` | 최초 진입 및 동적 `cityId` 변경 시 날씨·대기질·도시 설명 다시 요청 |
+| `watch(..., { deep: true })` | `favoriteStore.js` | `.favorite-grid`, `.favorite-card`에 사용되는 Store | 즐겨찾기 배열 내부 변경을 감시해 `localStorage`에 저장 |
+| `onMounted`, `onUnmounted`, `nextTick` | `WorldGlobe.vue` | `.world-globe` | DOM 생성 후 Globe.GL 초기화, 크기 감시 등록 및 컴포넌트 소멸 시 리소스 정리 |
+| `KeepAlive`, `onActivated`, `onDeactivated` | `App.vue`, `WorldGlobe.vue` | `.site-main`, `.world-globe` | 메인 지구본을 캐시하고 Route 이동 시 회전을 정지한 뒤 복귀 시 크기 조정과 회전 재개 |
+| `defineExpose`, Template Ref | `WorldGlobe.vue`, `LandingView.vue` | `.globe`, `.reset-globe-button` | 자식의 `resetView()`를 부모에 공개해 지구본을 초기 시점과 배율로 복귀 |
+| `route.query`, `watch`, `router.replace` | `CitySearch.vue` | `.city-search` | 검색어를 `?search=` Query String과 동기화해 새로고침과 브라우저 탐색 시 검색 상태 복원 |
+
+`v-html`은 외부 API 문자열 렌더링 시 XSS 위험이 있고, `v-pre`는 Vue 템플릿 문법 자체를 화면에 표시할 때 사용하는 문법이므로 CITYVERSE 본 서비스에는 적용하지 않았습니다.
+
 ## 사용 기술
 
 | 구분 | 기술 |

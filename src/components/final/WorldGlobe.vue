@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onActivated, onDeactivated, onMounted, onUnmounted, ref } from 'vue'
 import Globe from 'globe.gl'
 import { feature } from 'topojson-client'
 import worldAtlas from 'world-atlas/countries-110m.json'
@@ -23,6 +23,22 @@ const resizeGlobe = () => {
   const { width, height } = globeContainer.value.getBoundingClientRect()
   globe.width(width).height(height)
 }
+
+const pauseAutoRotate = () => {
+  if (globe) globe.controls().autoRotate = false
+}
+
+const resumeAutoRotate = () => {
+  if (globe) globe.controls().autoRotate = true
+}
+
+const resetView = () => {
+  if (!globe) return
+
+  globe.pointOfView({ lat: 18, lng: 15, altitude: 1.78 }, 700)
+}
+
+defineExpose({ resetView })
 
 onMounted(async () => {
   await nextTick()
@@ -58,9 +74,6 @@ onMounted(async () => {
     .pointLabel((city) => `${city.name} · ${city.country}`)
     .pointsTransitionDuration(0)
     .onPointClick((city) => emit('select-city', city))
-    .onPointHover((city) => {
-      if (globe) globe.controls().autoRotate = !city
-    })
     .ringsData(props.cityItems)
     .ringLat('lat')
     .ringLng('lon')
@@ -92,6 +105,16 @@ onMounted(async () => {
   resizeObserver.observe(globeContainer.value)
 })
 
+onActivated(async () => {
+  await nextTick()
+  resizeGlobe()
+  resumeAutoRotate()
+})
+
+onDeactivated(() => {
+  pauseAutoRotate()
+})
+
 onUnmounted(() => {
   resizeObserver?.disconnect()
   globe?._destructor()
@@ -100,7 +123,12 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="globeContainer" class="world-globe"></div>
+  <div
+    ref="globeContainer"
+    class="world-globe"
+    @mouseenter="pauseAutoRotate"
+    @mouseleave="resumeAutoRotate"
+  ></div>
 </template>
 
 <style scoped>

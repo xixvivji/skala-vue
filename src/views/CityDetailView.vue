@@ -154,7 +154,7 @@ watch(() => route.params.cityId, loadCityPage, { immediate: true })
       <div v-else-if="cityGuide" class="guide-content">
         <div>
           <h2>{{ cityGuide.title }}</h2>
-          <p>{{ cityGuide.extract }}</p>
+          <p v-text="cityGuide.extract"></p>
           <a :href="cityGuide.content_urls.desktop.page" target="_blank" rel="noopener">
             Wikipedia에서 더 보기
           </a>

@@ -16,6 +16,10 @@ html {
   background: var(--page);
 }
 
+[v-cloak] {
+  display: none;
+}
+
 body {
   min-width: 320px;
   color: var(--ink);

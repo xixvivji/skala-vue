@@ -1,12 +1,18 @@
 <script setup>
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import WorldGlobe from '@/components/final/WorldGlobe.vue'
 import { cities } from '@/data/cities'
 
 const router = useRouter()
+const globeRef = ref(null)
 
 const handleCitySelect = (city) => {
   router.push(`/city/${city.id}`)
+}
+
+const resetGlobeView = () => {
+  globeRef.value?.resetView()
 }
 </script>
 
@@ -17,8 +23,15 @@ const handleCitySelect = (city) => {
     <div class="hero-content">
       <h1>나의 운명의 도시 찾기</h1>
 
-      <WorldGlobe class="globe" :city-items="cities" @select-city="handleCitySelect" />
+      <WorldGlobe
+        ref="globeRef"
+        v-memo="[cities.length]"
+        class="globe"
+        :city-items="cities"
+        @select-city="handleCitySelect"
+      />
 
+      <button class="reset-globe-button" type="button" @click="resetGlobeView">초기 위치</button>
       <RouterLink to="/destiny" class="start-button">시작하기</RouterLink>
     </div>
   </section>
@@ -153,6 +166,27 @@ h1 {
   transform: translateX(-50%);
 }
 
+.reset-globe-button {
+  position: absolute;
+  right: clamp(22px, 4vw, 48px);
+  bottom: clamp(26px, 4vh, 44px);
+  z-index: 4;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--line-bright);
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(17, 19, 21, 0.76);
+  font-size: 0.74rem;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+}
+
+.reset-globe-button:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
 .start-button:hover {
   border-color: var(--lime);
   background: var(--lime);
@@ -208,6 +242,11 @@ h1 {
 
   .start-button {
     bottom: 18px;
+  }
+
+  .reset-globe-button {
+    right: 14px;
+    bottom: 22px;
   }
 }
 </style>
