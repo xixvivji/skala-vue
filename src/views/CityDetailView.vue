@@ -51,6 +51,54 @@ const displayFeelsLike = computed(() => {
   return convertTemperature(currentWeather.value.main.feels_like)
 })
 
+const displayMinTemperature = computed(() => {
+  if (!currentWeather.value) return '-'
+  return convertTemperature(currentWeather.value.main.temp_min)
+})
+
+const displayMaxTemperature = computed(() => {
+  if (!currentWeather.value) return '-'
+  return convertTemperature(currentWeather.value.main.temp_max)
+})
+
+const formatCityTime = (timestamp) => {
+  if (!currentWeather.value || timestamp === undefined) return '-'
+
+  const timezoneOffset = currentWeather.value.timezone
+  const localDate = new Date((timestamp + timezoneOffset) * 1000)
+
+  return new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'UTC',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(localDate)
+}
+
+const localTime = computed(() => formatCityTime(Math.floor(Date.now() / 1000)))
+const sunriseTime = computed(() => formatCityTime(currentWeather.value?.sys?.sunrise))
+const sunsetTime = computed(() => formatCityTime(currentWeather.value?.sys?.sunset))
+
+const visibility = computed(() => {
+  if (currentWeather.value?.visibility === undefined) return '-'
+  return `${(currentWeather.value.visibility / 1000).toFixed(1)}km`
+})
+
+const weatherTip = computed(() => {
+  if (!currentWeather.value) return ''
+
+  const weatherId = currentWeather.value.weather[0].id
+  const temperature = currentWeather.value.main.temp
+  const aqi = airPollution.value?.main?.aqi
+
+  if (aqi >= 4) return '대기질이 좋지 않아요. 야외 활동은 짧게 하고 실내 명소를 둘러보세요.'
+  if (weatherId >= 200 && weatherId < 600) return '비가 올 수 있어요. 우산을 챙기고 실내 명소도 함께 계획해 보세요.'
+  if (temperature >= 30) return '기온이 높아요. 한낮을 피해 이동하고 물을 충분히 준비하세요.'
+  if (temperature <= 5) return '쌀쌀한 날씨예요. 따뜻한 겉옷을 챙기고 실내외 일정을 섞어 보세요.'
+  if (weatherId >= 800 && weatherId <= 802) return '도시를 걷기 좋은 날씨예요. 대표 명소를 천천히 둘러보세요.'
+
+  return '날씨 변화를 확인하면서 여유 있게 도시를 둘러보세요.'
+})
+
 const airQualityLabel = computed(() => {
   const labels = ['좋음', '양호', '보통', '나쁨', '매우 나쁨']
   const aqi = airPollution.value?.main?.aqi
@@ -209,6 +257,10 @@ watch(() => route.params.cityId, loadCityPage, { immediate: true })
               <dt>풍속</dt>
               <dd>{{ currentWeather.wind.speed }}m/s</dd>
             </div>
+            <div>
+              <dt>최저 / 최고</dt>
+              <dd>{{ displayMinTemperature }} / {{ displayMaxTemperature }}{{ configStore.unitSymbol }}</dd>
+            </div>
           </dl>
         </CityInfoPanel>
 
@@ -228,6 +280,64 @@ watch(() => route.params.cityId, loadCityPage, { immediate: true })
             <div>
               <dt>초미세먼지 PM2.5</dt>
               <dd>{{ airPollution.components.pm2_5 }}㎍/㎥</dd>
+            </div>
+          </dl>
+        </CityInfoPanel>
+      </div>
+
+      <div class="detail-grid">
+        <CityInfoPanel class="city-profile-card">
+          <template #header>
+            <p class="card-label">도시 한눈에 보기</p>
+          </template>
+
+          <p class="city-atmosphere">{{ city.atmosphere }}</p>
+          <dl>
+            <div>
+              <dt>현지 시각</dt>
+              <dd>{{ localTime }}</dd>
+            </div>
+            <div>
+              <dt>추천 방문 시기</dt>
+              <dd>{{ city.bestSeason }}</dd>
+            </div>
+            <div>
+              <dt>위치</dt>
+              <dd>{{ city.lat.toFixed(2) }}, {{ city.lon.toFixed(2) }}</dd>
+            </div>
+          </dl>
+          <div class="highlight-list">
+            <span>대표 명소</span>
+            <div>
+              <el-tag v-for="highlight in city.highlights" :key="highlight" effect="plain">
+                {{ highlight }}
+              </el-tag>
+            </div>
+          </div>
+        </CityInfoPanel>
+
+        <CityInfoPanel class="travel-card">
+          <template #header>
+            <p class="card-label">오늘의 도시 안내</p>
+          </template>
+
+          <p class="weather-tip">{{ weatherTip }}</p>
+          <dl>
+            <div>
+              <dt>일출 / 일몰</dt>
+              <dd>{{ sunriseTime }} / {{ sunsetTime }}</dd>
+            </div>
+            <div>
+              <dt>기압</dt>
+              <dd>{{ currentWeather.main.pressure }}hPa</dd>
+            </div>
+            <div>
+              <dt>가시거리</dt>
+              <dd>{{ visibility }}</dd>
+            </div>
+            <div>
+              <dt>구름량</dt>
+              <dd>{{ currentWeather.clouds.all }}%</dd>
             </div>
           </dl>
         </CityInfoPanel>
@@ -339,6 +449,45 @@ watch(() => route.params.cityId, loadCityPage, { immediate: true })
   margin-bottom: 20px;
 }
 
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.city-atmosphere,
+.weather-tip {
+  min-height: 58px;
+  margin: 6px 0 18px;
+  color: #34455a;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.weather-tip {
+  padding: 16px;
+  border-radius: 14px;
+  background: #f3f7ec;
+  color: #34431f;
+}
+
+.highlight-list {
+  margin-top: 20px;
+}
+
+.highlight-list > span {
+  display: block;
+  margin-bottom: 10px;
+  color: #62748a;
+}
+
+.highlight-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .card-label {
   color: #62748a;
   font-weight: 800;
@@ -379,13 +528,15 @@ dd {
 }
 
 @media (max-width: 800px) {
-  .weather-grid {
+  .weather-grid,
+  .detail-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 520px) {
-  .weather-grid {
+  .weather-grid,
+  .detail-grid {
     grid-template-columns: 1fr;
   }
 

@@ -6,6 +6,9 @@ export const cities = [
     country: '대한민국',
     lat: 37.5665,
     lon: 126.978,
+    atmosphere: '오랜 역사와 빠른 도시 생활이 한 공간에 공존하는 역동적인 수도',
+    bestSeason: '봄 · 가을',
+    highlights: ['경복궁', '한강', '남산서울타워'],
   },
   {
     id: 'busan',
@@ -14,6 +17,9 @@ export const cities = [
     country: '대한민국',
     lat: 35.1796,
     lon: 129.0756,
+    atmosphere: '바다와 산, 활기찬 시장이 어우러진 여유로운 항구 도시',
+    bestSeason: '봄 · 가을',
+    highlights: ['해운대', '감천문화마을', '자갈치시장'],
   },
   {
     id: 'barcelona',
@@ -22,6 +28,9 @@ export const cities = [
     country: '스페인',
     lat: 41.3874,
     lon: 2.1686,
+    atmosphere: '독창적인 건축과 지중해의 밝은 에너지가 가득한 예술 도시',
+    bestSeason: '늦봄 · 초가을',
+    highlights: ['사그라다 파밀리아', '구엘 공원', '고딕 지구'],
   },
   {
     id: 'paris',
@@ -31,6 +40,9 @@ export const cities = [
     country: '프랑스',
     lat: 48.8566,
     lon: 2.3522,
+    atmosphere: '예술과 미식, 오래된 거리의 낭만이 일상에 스며든 도시',
+    bestSeason: '봄 · 초가을',
+    highlights: ['에펠탑', '루브르 박물관', '몽마르트르'],
   },
   {
     id: 'new-york',
@@ -39,6 +51,9 @@ export const cities = [
     country: '미국',
     lat: 40.7128,
     lon: -74.006,
+    atmosphere: '다양한 문화와 끝없는 변화가 빠른 속도로 교차하는 세계 도시',
+    bestSeason: '봄 · 가을',
+    highlights: ['센트럴 파크', '타임스 스퀘어', '브루클린 브리지'],
   },
   {
     id: 'vancouver',
@@ -47,6 +62,9 @@ export const cities = [
     country: '캐나다',
     lat: 49.2827,
     lon: -123.1207,
+    atmosphere: '도심 가까이에서 바다와 산을 함께 누릴 수 있는 자연 친화 도시',
+    bestSeason: '여름 · 초가을',
+    highlights: ['스탠리 파크', '그랜빌 아일랜드', '개스타운'],
   },
   {
     id: 'london',
@@ -55,6 +73,9 @@ export const cities = [
     country: '영국',
     lat: 51.5072,
     lon: -0.1276,
+    atmosphere: '왕실의 역사와 현대 문화가 다채로운 동네마다 이어지는 도시',
+    bestSeason: '늦봄 · 여름',
+    highlights: ['빅벤', '대영박물관', '타워 브리지'],
   },
   {
     id: 'cairo',
@@ -63,6 +84,9 @@ export const cities = [
     country: '이집트',
     lat: 30.0444,
     lon: 31.2357,
+    atmosphere: '고대 문명의 흔적과 나일강의 일상이 맞닿아 있는 거대한 도시',
+    bestSeason: '가을 · 겨울',
+    highlights: ['기자 피라미드', '이집트 박물관', '칸 엘 칼릴리'],
   },
   {
     id: 'cape-town',
@@ -71,6 +95,9 @@ export const cities = [
     country: '남아프리카공화국',
     lat: -33.9249,
     lon: 18.4241,
+    atmosphere: '웅장한 산과 두 대양, 다양한 문화가 어우러진 해안 도시',
+    bestSeason: '봄 · 여름',
+    highlights: ['테이블 마운틴', 'V&A 워터프런트', '볼더스 비치'],
   },
   {
     id: 'tokyo',
@@ -79,6 +106,9 @@ export const cities = [
     country: '일본',
     lat: 35.6762,
     lon: 139.6503,
+    atmosphere: '섬세한 전통과 미래적인 기술이 질서 있게 공존하는 대도시',
+    bestSeason: '봄 · 가을',
+    highlights: ['아사쿠사', '시부야', '메이지 신궁'],
   },
   {
     id: 'singapore',
@@ -87,6 +117,9 @@ export const cities = [
     country: '싱가포르',
     lat: 1.3521,
     lon: 103.8198,
+    atmosphere: '다문화의 맛과 열대 정원, 현대 건축이 조화를 이루는 도시국가',
+    bestSeason: '연중',
+    highlights: ['가든스 바이 더 베이', '마리나 베이', '차이나타운'],
   },
   {
     id: 'sydney',
@@ -95,6 +128,9 @@ export const cities = [
     country: '호주',
     lat: -33.8688,
     lon: 151.2093,
+    atmosphere: '푸른 항구와 해변을 중심으로 여유로운 생활이 펼쳐지는 도시',
+    bestSeason: '봄 · 가을',
+    highlights: ['오페라 하우스', '하버 브리지', '본다이 비치'],
   },
   {
     id: 'rio-de-janeiro',
@@ -103,6 +139,9 @@ export const cities = [
     country: '브라질',
     lat: -22.9068,
     lon: -43.1729,
+    atmosphere: '산과 바다 사이에서 음악과 축제의 에너지가 넘치는 도시',
+    bestSeason: '가을 · 겨울',
+    highlights: ['코르코바두', '코파카바나', '슈거로프산'],
   },
   {
     id: 'reykjavik',
@@ -111,6 +150,9 @@ export const cities = [
     country: '아이슬란드',
     lat: 64.1466,
     lon: -21.9426,
+    atmosphere: '작고 창의적인 도심 가까이에 거친 북유럽 자연이 펼쳐지는 도시',
+    bestSeason: '여름 · 겨울',
+    highlights: ['할그림스키르캬', '하르파', '선 보이저'],
   },
 ]
 
