@@ -4,6 +4,13 @@
 
 > SKALA Vue.js 수업의 날씨 과제 1~5를 단계별 브랜치로 관리하고, 학습 내용을 기반으로 최종 서비스를 확장했습니다.
 
+## 김지원의 기여
+
+- 날씨 과제를 검색·라우팅·전역 상태 관리 단계로 확장하고, 최종 버전에 3D 지구본과 날씨 API를 연결했습니다. [최종 구현 브랜치](https://github.com/xixvivji/skala-vue/tree/feature/weather-final)
+- 검색 결과를 선택할 때 화면 전환과 검색어 초기화가 충돌하는 문제를 추적했습니다. 화면 이동이 끝난 뒤 입력값을 지우도록 순서를 고치고 해결 과정을 기록했습니다. [트러블슈팅 기록](https://github.com/xixvivji/skala-vue/commit/edb3f1747649104b36dc66d8a95010d05176423f)
+
+![CITYVERSE 시작 화면 · 도시 탐색과 추천](<docs/images/service-home.webp>)
+
 ## 배포 주소
 
 - 서비스: [https://skala-vue-pied.vercel.app](https://skala-vue-pied.vercel.app)
